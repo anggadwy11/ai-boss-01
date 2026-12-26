@@ -16,6 +16,10 @@ LINE = (
 
 
 def main() -> None:
+    # The gate accepts UTF-8 text of 1 to 200 characters; refuse to
+    # write anything outside it rather than ship an invalid entry.
+    if not 1 <= len(LINE) <= 200 or not LINE.strip():
+        raise ValueError(f"line is {len(LINE)} characters, gate is 1-200")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
